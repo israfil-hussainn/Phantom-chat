@@ -1,0 +1,23 @@
+# .NET / WPF build output
+**/bin/
+**/obj/
+**/TestResults/
+*.user
+*.suo
+*.cache
+
+# Visual Studio / VS Code workspace files
+.vs/
+.vscode/
+
+# Local application settings and secrets (keep user data out of the repo)
+**/config.json
+**/chat_history.json
+**/log.txt
+*.local.json
+*.secrets.json
+
+# OS-generated files
+Thumbs.db
+Desktop.ini
+.DS_Store

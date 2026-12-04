@@ -1,0 +1,149 @@
+<Window x:Class="ChatBotApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AI Chat" Width="400" Height="600"
+        WindowStyle="None" Topmost="True" ShowActivated="False"
+        ShowInTaskbar="False" ResizeMode="NoResize"
+        WindowStartupLocation="Manual" Left="100" Top="100"
+        FontFamily="Segoe UI"
+        Background="{DynamicResource WindowBg}">
+  <Window.Resources>
+    <SolidColorBrush x:Key="WindowBg" Color="#FF000000"/>
+    <SolidColorBrush x:Key="HeaderBg" Color="#FF1C1C1E"/>
+    <SolidColorBrush x:Key="InputBarBg" Color="#FF1C1C1E"/>
+    <SolidColorBrush x:Key="InputBarBorder" Color="#FF2C2C2E"/>
+    <SolidColorBrush x:Key="InputPillBg" Color="#FF2C2C2E"/>
+    <SolidColorBrush x:Key="InputPillBorder" Color="#FF3A3A3C"/>
+    <SolidColorBrush x:Key="TextPrimary" Color="#FFF5F5F7"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="#FF8E8E93"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#FF0A84FF"/>
+    <SolidColorBrush x:Key="BubbleUser" Color="#FF0A84FF"/>
+    <SolidColorBrush x:Key="BubbleAssistant" Color="#FF333336"/>
+    <SolidColorBrush x:Key="BubbleError" Color="#FF4A2424"/>
+    <SolidColorBrush x:Key="SettingsCardBg" Color="#FF1C1C1E"/>
+    <SolidColorBrush x:Key="SettingsCardBorder" Color="#FF38383A"/>
+    <SolidColorBrush x:Key="SettingsFieldBg" Color="#FF2C2C2E"/>
+    <SolidColorBrush x:Key="CancelBtnBg" Color="#FF2C2C2E"/>
+    <Style x:Key="RoundButton" TargetType="Button">
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Background="{TemplateBinding Background}"
+                    CornerRadius="14"
+                    Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Opacity" Value="0.8"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Opacity" Value="0.6"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="44"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <Border Grid.Row="0" Background="{DynamicResource HeaderBg}" MouseLeftButtonDown="HeaderDrag">
+      <Grid>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
+          <Ellipse Width="10" Height="10" Fill="#30D158" Margin="0,0,8,0"/>
+          <TextBlock Text="Hussainx /Phantom-chat" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" FontSize="14"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <TextBlock x:Name="StatusText" Foreground="{DynamicResource TextSecondary}" FontSize="11"
+                     VerticalAlignment="Center" Margin="0,0,10,0"/>
+          <Button x:Name="ThemeBtn" Content="☀" Width="36" Height="36" Click="ThemeBtn_Click"
+                  Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+                  FontSize="15"/>
+          <Button Content="&#xE713;" Width="36" Height="36" Click="SettingsBtn_Click"
+                  Background="Transparent" Foreground="#8E8E93" BorderThickness="0"
+                  FontFamily="Segoe MDL2 Assets" FontSize="14"/>
+          <Button Content="&#xE8BB;" Width="36" Height="36" Click="CloseBtn"
+                  Background="Transparent" Foreground="#8E8E93" BorderThickness="0"
+                  FontFamily="Segoe MDL2 Assets" FontSize="12"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <ScrollViewer x:Name="MessagesScroll" Grid.Row="1"
+                  VerticalScrollBarVisibility="Hidden">
+      <StackPanel x:Name="MessagesPanel" Margin="10"/>
+    </ScrollViewer>
+
+    <Border Grid.Row="2" Background="{DynamicResource InputBarBg}" BorderBrush="{DynamicResource InputBarBorder}" BorderThickness="0,1,0,0" Padding="10,8">
+      <Border Background="{DynamicResource InputPillBg}" BorderBrush="{DynamicResource InputPillBorder}"
+              BorderThickness="1" CornerRadius="20" Padding="4">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <TextBox x:Name="InputBox" Grid.Column="0" Height="38"
+                   Background="Transparent" Foreground="{DynamicResource TextPrimary}" BorderThickness="0"
+                   CaretBrush="{DynamicResource TextPrimary}" FontSize="14"
+                   AcceptsReturn="True" TextWrapping="Wrap"
+                   VerticalScrollBarVisibility="Auto"
+                   VerticalContentAlignment="Center"
+                   KeyDown="InputBox_KeyDown"
+                   MouseLeftButtonDown="InputBox_MouseDown"/>
+          <Button Grid.Column="1" Width="34" Height="34" Margin="4,0,0,0"
+                  Tag="17" Style="{StaticResource RoundButton}"
+                  Background="{DynamicResource AccentBrush}" Click="SendBtn_Click">
+            <TextBlock Text="&#xE724;" FontFamily="Segoe MDL2 Assets" FontSize="13"/>
+          </Button>
+        </Grid>
+      </Border>
+    </Border>
+
+    <Grid x:Name="SettingsPanel" Grid.RowSpan="3" Visibility="Collapsed"
+          Background="#B3000000">
+      <Border Width="320" VerticalAlignment="Center" HorizontalAlignment="Center"
+              Background="{DynamicResource SettingsCardBg}" CornerRadius="16"
+              BorderBrush="{DynamicResource SettingsCardBorder}"
+              BorderThickness="1" Padding="22">
+        <StackPanel>
+          <TextBlock Text="Settings" Foreground="{DynamicResource TextPrimary}" FontSize="18"
+                     FontWeight="SemiBold"/>
+          <TextBlock Text="Groq API configuration" Foreground="{DynamicResource TextSecondary}"
+                     FontSize="12" Margin="0,2,0,18"/>
+
+          <TextBlock Text="API Key" Foreground="{DynamicResource TextSecondary}" FontSize="12" Margin="0,0,0,5"/>
+          <PasswordBox x:Name="ApiKeyBox" Height="36" Background="{DynamicResource SettingsFieldBg}"
+                       Foreground="{DynamicResource TextPrimary}" BorderThickness="0" Padding="10,0"
+                       CaretBrush="{DynamicResource TextPrimary}" FontSize="13"
+                       MouseLeftButtonDown="SettingsField_MouseDown"/>
+
+          <TextBlock Text="Model" Foreground="{DynamicResource TextSecondary}" FontSize="12"
+                     Margin="0,14,0,5"/>
+          <TextBox x:Name="ModelBox" Height="36" Background="{DynamicResource SettingsFieldBg}"
+                   Foreground="{DynamicResource TextPrimary}" BorderThickness="0" Padding="10,0"
+                   CaretBrush="{DynamicResource TextPrimary}" FontSize="13"
+                   MouseLeftButtonDown="SettingsField_MouseDown"/>
+
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                      Margin="0,22,0,0">
+            <Button Content="Cancel" Tag="14" Padding="18,8" Margin="0,0,10,0"
+                    Style="{StaticResource RoundButton}" Background="{DynamicResource CancelBtnBg}"
+                    Foreground="{DynamicResource TextPrimary}" Click="SettingsCancel_Click"/>
+            <Button Content="Save" Tag="14" Padding="18,8"
+                    Style="{StaticResource RoundButton}" Background="{DynamicResource AccentBrush}"
+                    Click="SettingsSave_Click"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>
